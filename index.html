@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora</title>
+  <meta name="description" content="Calculadora sencilla que funciona sin conexión.">
+  <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Calculadora">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    // Aplica el tema guardado antes de pintar, para evitar parpadeo.
+    try {
+      var t = localStorage.getItem('calc-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="topbar__title">Calculadora</h1>
+      <div class="topbar__actions">
+        <button type="button" id="history-toggle" class="icon-btn" aria-label="Mostrar historial" aria-expanded="false" aria-controls="history-panel">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="calculator">
+      <section class="display" aria-label="Pantalla">
+        <div id="expression" class="display__expression" aria-hidden="true"></div>
+        <output id="display" class="display__value" aria-live="polite">0</output>
+      </section>
+
+      <section class="keypad" aria-label="Teclado">
+        <button type="button" class="key key--function" data-action="clear" aria-label="Borrar todo">C</button>
+        <button type="button" class="key key--function" data-action="backspace" aria-label="Borrar dígito">⌫</button>
+        <button type="button" class="key key--function" data-action="percent" aria-label="Porcentaje">%</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="/" aria-label="Dividir">÷</button>
+
+        <button type="button" class="key" data-action="digit" data-value="7">7</button>
+        <button type="button" class="key" data-action="digit" data-value="8">8</button>
+        <button type="button" class="key" data-action="digit" data-value="9">9</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="*" aria-label="Multiplicar">×</button>
+
+        <button type="button" class="key" data-action="digit" data-value="4">4</button>
+        <button type="button" class="key" data-action="digit" data-value="5">5</button>
+        <button type="button" class="key" data-action="digit" data-value="6">6</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="-" aria-label="Restar">−</button>
+
+        <button type="button" class="key" data-action="digit" data-value="1">1</button>
+        <button type="button" class="key" data-action="digit" data-value="2">2</button>
+        <button type="button" class="key" data-action="digit" data-value="3">3</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="+" aria-label="Sumar">+</button>
+
+        <button type="button" class="key key--function" data-action="sign" aria-label="Cambiar signo">±</button>
+        <button type="button" class="key" data-action="digit" data-value="0">0</button>
+        <button type="button" class="key" data-action="decimal" aria-label="Coma decimal">,</button>
+        <button type="button" class="key key--equals" data-action="equals" aria-label="Igual">=</button>
+      </section>
+    </main>
+
+    <aside id="history-panel" class="history" aria-label="Historial" hidden>
+      <div class="history__header">
+        <h2 class="history__title">Historial</h2>
+        <button type="button" id="history-clear" class="text-btn">Borrar</button>
+      </div>
+      <p id="history-empty" class="history__empty">Aún no hay operaciones.</p>
+      <ul id="history-list" class="history__list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

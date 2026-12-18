@@ -1,0 +1,672 @@
+/* ==========================================================================
+   Calculadora PWA — estilos (minimalista moderno)
+   ========================================================================== */
+
+/* ---------- Tokens: tema claro (por defecto) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --key: #ffffff;
+  --key-fn: #e6e8f0;
+  --text: #15171c;
+  --text-soft: #6b7080;
+  --accent: #6366f1;
+  --on-accent: #ffffff;
+
+  --border: rgba(21, 23, 28, 0.08);
+  --hover: rgba(21, 23, 28, 0.05);
+  --shadow-key: 0 1px 2px rgba(21, 23, 28, 0.06), 0 1px 1px rgba(21, 23, 28, 0.04);
+  --shadow-card: 0 10px 40px rgba(21, 23, 28, 0.08), 0 2px 6px rgba(21, 23, 28, 0.04);
+  --shadow-sheet: 0 -12px 40px rgba(21, 23, 28, 0.18);
+  --scrim: rgba(17, 19, 24, 0.25);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-key: 20px;
+  --radius-card: 28px;
+  --gap: 12px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* ---------- Tema oscuro: sistema (salvo forzado a claro) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111318;
+    --surface: #1c1f26;
+    --key: #262a33;
+    --key-fn: #333845;
+    --text: #f2f3f7;
+    --text-soft: #9aa0b0;
+    --accent: #818cf8;
+    --on-accent: #0f1020;
+
+    --border: rgba(242, 243, 247, 0.08);
+    --hover: rgba(242, 243, 247, 0.06);
+    --shadow-key: none;
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.45);
+    --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.55);
+    --scrim: rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---------- Tema oscuro: forzado manualmente ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111318;
+  --surface: #1c1f26;
+  --key: #262a33;
+  --key-fn: #333845;
+  --text: #f2f3f7;
+  --text-soft: #9aa0b0;
+  --accent: #818cf8;
+  --on-accent: #0f1020;
+
+  --border: rgba(242, 243, 247, 0.08);
+  --hover: rgba(242, 243, 247, 0.06);
+  --shadow-key: none;
+  --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 -12px 40px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* [hidden] siempre gana a cualquier display declarado */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+/* Foco accesible común */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout (móvil: pantalla completa) ---------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding:
+    calc(8px + var(--safe-top))
+    calc(16px + var(--safe-right))
+    calc(16px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  margin: 0 auto;
+  max-width: 480px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  flex: none;
+}
+
+.topbar__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.icon-btn svg {
+  display: block;
+  pointer-events: none;
+}
+
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn[aria-expanded="true"] {
+  background: var(--key-fn);
+  color: var(--accent);
+}
+
+/* ---------- Calculadora ---------- */
+.calculator {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 16px;
+}
+
+/* ---------- Pantalla ---------- */
+.display {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 120px;
+  min-width: 0;
+  padding: 8px 8px 4px;
+  text-align: right;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.display__expression {
+  min-height: 1.5em;
+  font-size: 1.125rem;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: ltr;
+}
+
+.display__value {
+  display: block;
+  /* Tamaño fluido: se reduce en pantallas/contenedores estrechos */
+  font-size: clamp(2.25rem, 12vw, 4rem);
+  font-size: clamp(2.25rem, 15cqi, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  /* Números largos (15+ caracteres): saltan de línea en lugar de desbordar,
+     limitados a 2 líneas. */
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  max-height: 2.2em;
+  overflow: hidden;
+}
+
+/* ---------- Teclado ---------- */
+.keypad {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(56px, 1fr));
+  gap: var(--gap);
+  /* En móviles altos el teclado crece, pero sin pasarse */
+  height: min(62vh, 520px);
+  height: min(62dvh, 520px);
+  min-height: calc(5 * 56px + 4 * var(--gap));
+}
+
+.key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-key);
+  background: var(--key);
+  color: var(--text);
+  box-shadow: var(--shadow-key);
+  font-size: 1.6rem;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms var(--ease), filter var(--dur) var(--ease),
+    background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.key--function {
+  background: var(--key-fn);
+  border-color: transparent;
+  font-size: 1.35rem;
+}
+
+.key--operator,
+.key--equals {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+  font-size: 1.75rem;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    filter: brightness(0.96);
+  }
+
+  .key--operator:hover,
+  .key--equals:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* Feedback de pulsación (táctil/ratón y teclado físico) */
+.key:active,
+.key.is-pressed {
+  transform: scale(0.94);
+  filter: brightness(0.9);
+}
+
+.key--operator:active,
+.key--operator.is-pressed,
+.key--equals:active,
+.key--equals.is-pressed {
+  filter: brightness(1.15);
+}
+
+/* Operador pendiente: colores invertidos + anillo de acento */
+.key--operator.is-active {
+  background: var(--on-accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.key--operator:focus-visible,
+.key--equals:focus-visible {
+  outline-color: var(--text);
+}
+
+/* ---------- Historial (móvil: hoja inferior superpuesta) ---------- */
+.history {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 60vh;
+  max-height: 60dvh;
+  padding:
+    16px
+    calc(16px + var(--safe-right))
+    calc(12px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--shadow-sheet), 0 0 0 100vmax var(--scrim);
+  animation: sheet-in 220ms var(--ease);
+}
+
+/* Asa visual de la hoja */
+.history::before {
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 40px;
+  height: 4px;
+  margin: -6px 0 10px;
+  border-radius: 2px;
+  background: var(--key-fn);
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.history__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  padding: 0 4px 8px;
+}
+
+.history__title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.text-btn {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.text-btn:hover {
+  background: var(--hover);
+}
+
+.text-btn:active {
+  background: var(--key-fn);
+}
+
+.text-btn:disabled {
+  color: var(--text-soft);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.history__empty {
+  padding: 24px 4px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.history__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 -4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.history__list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.history__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.history__item:hover,
+.history__item:focus-visible {
+  background: var(--hover);
+}
+
+.history__item:focus-visible {
+  outline-offset: -3px;
+}
+
+.history__item:active {
+  background: var(--key-fn);
+}
+
+.history__expr {
+  max-width: 100%;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.history__result {
+  max-width: 100%;
+  font-size: 1.4rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Pantallas cortas (móvil apaisado) ---------- */
+@media (max-height: 560px) {
+  .display {
+    min-height: 72px;
+  }
+
+  .display__value {
+    font-size: clamp(1.75rem, 10cqi, 2.5rem);
+  }
+
+  .keypad {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: repeat(5, minmax(44px, 1fr));
+    flex: 1 1 auto;
+  }
+
+  .key {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Tableta / escritorio: tarjeta centrada ---------- */
+@media (min-width: 520px) and (min-height: 600px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:
+      calc(24px + var(--safe-top))
+      calc(24px + var(--safe-right))
+      calc(24px + var(--safe-bottom))
+      calc(24px + var(--safe-left));
+  }
+
+  .app {
+    height: auto;
+    max-width: 400px;
+    margin: 0;
+    padding: 12px 20px 20px;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .calculator {
+    flex: none;
+  }
+
+  .display {
+    flex: none;
+    min-height: 140px;
+  }
+
+  .keypad {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: repeat(5, 64px);
+  }
+}
+
+/* Teclas sobre superficie blanca en claro: dar algo de contraste */
+@media (min-width: 520px) and (min-height: 600px) {
+  :root:not([data-theme="dark"]) .key:not(.key--function):not(.key--operator):not(.key--equals) {
+    background: var(--bg);
+  }
+}
+
+@media (min-width: 520px) and (min-height: 600px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .key:not(.key--function):not(.key--operator):not(.key--equals) {
+    background: var(--key);
+  }
+}
+
+/* ---------- ≥ 800px: historial como columna lateral ---------- */
+@media (min-width: 800px) and (min-height: 600px) {
+  .app {
+    display: grid;
+    grid-template-columns: 360px auto;
+    grid-template-rows: auto 1fr;
+    column-gap: 0;
+    max-width: none;
+    width: auto;
+  }
+
+  .topbar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .calculator {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .history {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 300px;
+    max-height: none;
+    min-height: 0;
+    margin-left: 24px;
+    padding: 12px 0 0 24px;
+    background: transparent;
+    border-radius: 0;
+    border-left: 1px solid var(--border);
+    box-shadow: none;
+    animation: history-in 200ms var(--ease);
+  }
+
+  .history::before {
+    display: none;
+  }
+
+  .history__header {
+    min-height: 48px;
+    padding-bottom: 4px;
+  }
+
+  /* La lista no debe estirar la tarjeta: se limita a la altura de la calculadora */
+  .history__list {
+    max-height: calc(140px + 16px + 5 * 64px + 4 * var(--gap));
+  }
+
+  @keyframes history-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .key:active,
+  .key.is-pressed,
+  .icon-btn:active {
+    transform: none;
+  }
+}
